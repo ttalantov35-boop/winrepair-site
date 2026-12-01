@@ -226,7 +226,8 @@
     $('.js-version').textContent = ver;
     $('.js-version-badge').textContent = 'v' + ver;
     $('.js-release-date').textContent = new Date(release.published_at).toLocaleDateString(t('locale'));
-    if (totalDownloads > 0) $('.js-dl-count').textContent = t('downloads')(totalDownloads);
+    // Счётчик скачиваний временно скрыт. Чтобы вернуть — уберите // в начале строки ниже.
+    // if (totalDownloads > 0) $('.js-dl-count').textContent = t('downloads')(totalDownloads);
 
     if (x64) { $('.js-dl-x64').href = x64.browser_download_url; }
     if (x86) { $('.js-dl-x86').href = x86.browser_download_url; } else if (x64) { $('.js-dl-x86').hidden = true; }
@@ -261,6 +262,23 @@
     } catch (e) { /* ссылки уже ведут на страницу релизов */ }
   }
   loadGitHub();
+
+  /* ==========================================================
+     Статистика: GoatCounter (без cookie)
+     Смотреть: https://winrepair.goatcounter.com
+     Клики по кнопкам видны там как download-x64, download-x86,
+     download-arm64 и download-hero (большая кнопка вверху).
+     ========================================================== */
+  [['.js-dl-x64', 'download-x64'], ['.js-dl-x86', 'download-x86'],
+   ['.js-dl-arm64', 'download-arm64'], ['.js-dl-primary', 'download-hero']]
+    .forEach(([sel, name]) => $$(sel).forEach(a => a.setAttribute('data-goatcounter-click', name)));
+  (function () {
+    const gc = document.createElement('script');
+    gc.setAttribute('data-goatcounter', 'https://winrepair.goatcounter.com/count');
+    gc.async = true;
+    gc.src = 'https://gc.zgo.at/count.js';
+    document.head.append(gc);
+  })();
 
   $('.js-copy-sha').addEventListener('click', async () => {
     const el = $('.js-sha');
