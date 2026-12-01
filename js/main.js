@@ -271,7 +271,10 @@
      ========================================================== */
   [['.js-dl-x64', 'download-x64'], ['.js-dl-x86', 'download-x86'],
    ['.js-dl-arm64', 'download-arm64'], ['.js-dl-primary', 'download-hero']]
-    .forEach(([sel, name]) => $$(sel).forEach(a => a.setAttribute('data-goatcounter-click', name)));
+    .forEach(([sel, name]) => $$(sel).forEach(a => {
+      a.setAttribute('data-goatcounter-click', name);
+      a.setAttribute('data-goatcounter-title', 'Скачивание: ' + name.replace('download-', ''));
+    }));
   (function () {
     const gc = document.createElement('script');
     gc.setAttribute('data-goatcounter', 'https://winrepair.goatcounter.com/count');
