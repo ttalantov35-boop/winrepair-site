@@ -310,7 +310,9 @@
     Object.entries({
       'data-repo': G.repo, 'data-repo-id': G.repoId,
       'data-category': G.category || 'General', 'data-category-id': G.categoryId,
-      'data-mapping': 'pathname', 'data-strict': '0', 'data-reactions-enabled': '1',
+      // Комментарии привязаны к обсуждению №1 на GitHub:
+      // https://github.com/ttalantov35-boop/winrepair-site/discussions/1
+      'data-mapping': 'number', 'data-term': '1', 'data-strict': '0', 'data-reactions-enabled': '1',
       'data-emit-metadata': '0', 'data-input-position': 'top',
       'data-theme': giscusTheme(), 'data-lang': lang, 'data-loading': 'lazy'
     }).forEach(([k, v]) => s.setAttribute(k, v));
