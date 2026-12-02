@@ -226,8 +226,7 @@
     $('.js-version').textContent = ver;
     $('.js-version-badge').textContent = 'v' + ver;
     $('.js-release-date').textContent = new Date(release.published_at).toLocaleDateString(t('locale'));
-    // Счётчик скачиваний временно скрыт. Чтобы вернуть — уберите // в начале строки ниже.
-    // if (totalDownloads > 0) $('.js-dl-count').textContent = t('downloads')(totalDownloads);
+    if (totalDownloads > 0) $('.js-dl-count').textContent = t('downloads')(totalDownloads);
 
     if (x64) { $('.js-dl-x64').href = x64.browser_download_url; }
     if (x86) { $('.js-dl-x86').href = x86.browser_download_url; } else if (x64) { $('.js-dl-x86').hidden = true; }
@@ -263,26 +262,6 @@
   }
   loadGitHub();
 
-  /* ==========================================================
-     Статистика: GoatCounter (без cookie)
-     Смотреть: https://winrepair.goatcounter.com
-     Клики по кнопкам видны там как download-x64, download-x86,
-     download-arm64 и download-hero (большая кнопка вверху).
-     ========================================================== */
-  [['.js-dl-x64', 'download-x64'], ['.js-dl-x86', 'download-x86'],
-   ['.js-dl-arm64', 'download-arm64'], ['.js-dl-primary', 'download-hero']]
-    .forEach(([sel, name]) => $$(sel).forEach(a => {
-      a.setAttribute('data-goatcounter-click', name);
-      a.setAttribute('data-goatcounter-title', 'Скачивание: ' + name.replace('download-', ''));
-    }));
-  (function () {
-    const gc = document.createElement('script');
-    gc.setAttribute('data-goatcounter', 'https://winrepair.goatcounter.com/count');
-    gc.async = true;
-    gc.src = 'https://gc.zgo.at/count.js';
-    document.head.append(gc);
-  })();
-
   $('.js-copy-sha').addEventListener('click', async () => {
     const el = $('.js-sha');
     if (!el.dataset.ready) { toast(t('noSha')); return; }
@@ -310,9 +289,7 @@
     Object.entries({
       'data-repo': G.repo, 'data-repo-id': G.repoId,
       'data-category': G.category || 'General', 'data-category-id': G.categoryId,
-      // Комментарии привязаны к обсуждению №1 на GitHub:
-      // https://github.com/ttalantov35-boop/winrepair-site/discussions/1
-      'data-mapping': 'number', 'data-term': '1', 'data-strict': '0', 'data-reactions-enabled': '1',
+      'data-mapping': 'pathname', 'data-strict': '0', 'data-reactions-enabled': '1',
       'data-emit-metadata': '0', 'data-input-position': 'top',
       'data-theme': giscusTheme(), 'data-lang': lang, 'data-loading': 'lazy'
     }).forEach(([k, v]) => s.setAttribute(k, v));

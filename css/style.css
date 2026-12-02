@@ -632,8 +632,8 @@ a.glass:hover, .tile.glass:hover, .steps .glass:hover {
   .c3 { bottom: -4%; }
 
   /* Возможности и «Как проходит ремонт» шире, чтобы текст занимал меньше строк */
-  #features > .container, #how > .container { width: min(1360px, 100% - 48px); }
-  #features .section-head, #how .section-head { max-width: 118ch; }
+  #new > .container, #features > .container, #how > .container { width: min(1360px, 100% - 48px); }
+  #new .section-head, #features .section-head, #how .section-head { max-width: 118ch; }
   html { scroll-padding-top: var(--header-h); }
   #features, #how { padding-top: 28px; padding-bottom: 36px; }
 
@@ -674,9 +674,9 @@ a.glass:hover, .tile.glass:hover, .steps .glass:hover {
 
 /* Ноутбуки шириной до 1400 px: карточки уже, поэтому текст чуть плотнее */
 @media (min-width: 961px) and (max-width: 1399px) {
-  #features .section-head h2, #how .section-head h2 { font-size: 2.1rem; }
-  #features .section-head p, #how .section-head p { font-size: 1rem; margin-top: 6px; }
-  #features .section-head, #how .section-head { margin-bottom: 18px; }
+  #new .section-head h2, #features .section-head h2, #how .section-head h2 { font-size: 2.1rem; }
+  #new .section-head p, #features .section-head p, #how .section-head p { font-size: 1rem; margin-top: 6px; }
+  #new .section-head, #features .section-head, #how .section-head { margin-bottom: 18px; }
   .tools-title { margin: 14px 0 8px; font-size: 1.05rem; }
   .tools li, .steps li { padding: 10px 14px; }
   .tools h4, .steps h3 { font-size: .98rem; }
@@ -690,7 +690,10 @@ a.glass:hover, .tile.glass:hover, .steps .glass:hover {
 }
 
 /* ===== Новое в программе (лента после hero) ===== */
-.new-band{padding:10px 0 26px}
+.new-band{padding:26px 0 30px}
+#new .section-head .new-badge{margin-bottom:10px}
+.tile .tile-new{position:absolute;top:12px;right:12px;z-index:2;font-size:.64rem;padding:2px 8px}
+#new .tile h3{padding-right:46px}
 .new-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .new-card{position:relative;padding:18px 18px 16px;border-radius:14px}
 .new-card h3{margin:8px 0 6px;font-size:1.02rem}
