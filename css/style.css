@@ -732,3 +732,11 @@ a.glass:hover, .tile.glass:hover, .steps .glass:hover {
 @media (max-width: 760px)  { .tiles.nc-track { grid-auto-columns: calc((100% - var(--s4)) / 2); } .nc-arrow { width: 44px; height: 44px; } .new-carousel { gap: 8px; } }
 @media (max-width: 520px)  { .tiles.nc-track { grid-auto-columns: 100%; } .nc-arrow { width: 40px; height: 40px; } .nc-arrow svg { width: 22px; height: 22px; } }
 @media (prefers-reduced-motion: reduce) { .tiles.nc-track { scroll-behavior: auto; } }
+/* «Новое в 1.0.5»: низкие карточки — значок и заголовок в одну строку, текст на всю ширину */
+#new .tile { grid-template-columns: 40px 1fr; grid-template-rows: auto 1fr; align-content: start; column-gap: 12px; row-gap: 8px; align-items: center; padding: 12px 14px 14px; }
+#new .thumb { grid-row: 1; grid-column: 1; width: 40px; height: 40px; margin: 0; border-radius: 10px; }
+#new .thumb svg { width: 32px; height: 24px; }
+#new .tile h3 { grid-row: 1; grid-column: 2; font-size: .98rem; line-height: 1.25; padding: 0 50px 0 0; }
+#new .tile p { grid-row: 2; grid-column: 1 / -1; align-self: start; font-size: .88rem; line-height: 1.45; padding: 0; }
+#new .tile::after { left: 14px; right: 14px; }
+#new .tile .tile-new { top: 10px; right: 10px; }
