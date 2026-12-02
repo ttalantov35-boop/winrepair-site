@@ -372,6 +372,60 @@
   $('.js-privacy-close').addEventListener('click', () => dlg.close ? dlg.close() : dlg.removeAttribute('open'));
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
+  /* ---------- «Новое в 1.0.5»: карусель (стрелки, точки, клавиши ← →, свайп) ---------- */
+  (function () {
+    const box = $('.js-new-carousel');
+    if (!box) return;
+    const track = $('.js-nc-track'), prev = $('.js-nc-prev'), next = $('.js-nc-next'), dotsBox = $('.js-nc-dots');
+    const items = () => Array.from(track.children);
+    const perView = () => {
+      const it = items()[0];
+      return it ? Math.max(1, Math.round(track.clientWidth / it.getBoundingClientRect().width)) : 1;
+    };
+    const pages = () => Math.max(1, Math.ceil(items().length / perView()));
+    const page = () => {
+      const it = items()[0];
+      if (!it) return 0;
+      const step = it.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      return Math.round(track.scrollLeft / (step * perView()));
+    };
+    const go = p => {
+      const n = pages(), i = Math.max(0, Math.min(n - 1, p));
+      const it = items()[0];
+      if (!it) return;
+      const step = it.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+      track.scrollTo({ left: Math.min(i * perView() * step, track.scrollWidth - track.clientWidth), behavior: 'smooth' });
+      setTimeout(update, 450);   // и после плавной прокрутки, если событие scroll не пришло
+    };
+    const update = () => {
+      const n = pages(), p = page();
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      if (dotsBox.children.length !== n) {
+        dotsBox.innerHTML = '';
+        for (let i = 0; i < n; i++) {
+          const d = document.createElement('button');
+          d.type = 'button';
+          d.tabIndex = -1;
+          d.addEventListener('click', () => go(i));
+          dotsBox.appendChild(d);
+        }
+      }
+      Array.from(dotsBox.children).forEach((d, i) => d.classList.toggle('on', i === p));
+    };
+    prev.addEventListener('click', () => go(page() - 1));
+    next.addEventListener('click', () => go(page() + 1));
+    box.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(page() - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); go(page() + 1); }
+    });
+    let t;
+    track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    track.addEventListener('scrollend', update);
+    window.addEventListener('resize', update);
+    update();
+  })();
+
   /* ---------- Старт: язык ---------- */
   const savedLang = store.get('wrt-lang');
   const initial = savedLang || 'en';

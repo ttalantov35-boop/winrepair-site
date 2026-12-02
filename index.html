@@ -132,7 +132,12 @@
           <h2 data-i18n="new.title">Выберите, что случилось, — программа подскажет и сама откроет нужный ремонт</h2>
           <p data-i18n="new.lead">Главное окно перестроено по проблемам: не нужно знать, как называется функция, — достаточно знать, что сломалось.</p>
         </header>
-        <ul class="tiles">
+        <div class="new-carousel js-new-carousel">
+          <button class="nc-arrow nc-prev js-nc-prev" type="button" aria-label="Назад" data-i18n-attr="aria-label:new.prev">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <div class="nc-viewport">
+        <ul class="tiles nc-track js-nc-track">
           <li class="tile glass" style="--c: var(--teal); --t: var(--teal-t)">
             <span class="new-badge tile-new" data-i18n="new.badge">Новое</span>
             <div class="thumb"><svg viewBox="0 0 64 48" aria-hidden="true"><rect class="f" x="6" y="8" width="52" height="34" rx="4"/><path class="s" d="M6 16h52"/><rect class="solid" x="9" y="10" width="9" height="4" rx="1"/><path d="M21 12h7M31 12h7M41 12h7M12 24h18M12 31h26"/></svg></div>
@@ -206,6 +211,12 @@
             <p data-i18n="new.t12.d">Поиск удалённых файлов на NTFS, FAT и exFAT и по сигнатурам, проверка восстановленного, поиск исчезнувших разделов.</p>
           </li>
         </ul>
+          </div>
+          <button class="nc-arrow nc-next js-nc-next" type="button" aria-label="Вперёд" data-i18n-attr="aria-label:new.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="nc-dots js-nc-dots" aria-hidden="true"></div>
       </div>
     </section>
 

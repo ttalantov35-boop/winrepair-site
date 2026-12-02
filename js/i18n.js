@@ -24,6 +24,8 @@ window.I18N = {
     'new.label': 'What’s new',
     'new.badge': 'New',
     'new.ver': 'New in 1.0.5',
+    'new.prev': 'Previous',
+    'new.next': 'Next',
     'new.title': 'Pick what happened — the program will guide you and open the right repair itself',
     'new.lead': 'The main window is now organised by problem: you do not need to know what a function is called — only what broke.',
     'new.t1.t': 'Tabs by problem',
