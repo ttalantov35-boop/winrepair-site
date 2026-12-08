@@ -14,8 +14,22 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} }
   };
 
-  let lang = 'ru';
-  const t = key => (I18N.js[lang] || I18N.js.ru)[key];
+  // Язык страницы задаётся в HTML: корень — английский, /ru/ — русский
+  const lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';
+  const t = key => (I18N.js[lang] || I18N.js.en)[key];
+
+  // Переключатель языка — обычная ссылка на другую версию страницы.
+  // Явный выбор посетителя запоминаем и при следующем заходе открываем его версию.
+  const langLink = $('.js-lang');
+  const chosenLang = store.get('wrt-lang-choice');
+  if (langLink && chosenLang && chosenLang !== lang) {
+    location.replace(langLink.href.split('#')[0] + location.hash);
+    return;
+  }
+  if (langLink) langLink.addEventListener('click', () => {
+    store.set('wrt-lang-choice', lang === 'ru' ? 'en' : 'ru');
+    langLink.href = langLink.href.split('#')[0] + location.hash;
+  });
 
   /* ---------- Тост ---------- */
   const toastEl = $('.js-toast');
@@ -26,41 +40,6 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
   }
-
-  /* ==========================================================
-     Язык
-     ========================================================== */
-  const ruText = new Map();
-  const ruAttr = new Map();
-  $$('[data-i18n]').forEach(el => ruText.set(el, el.textContent));
-  $$('[data-i18n-attr]').forEach(el => {
-    const pairs = el.getAttribute('data-i18n-attr').split(';').map(p => p.split(':'));
-    ruAttr.set(el, pairs.map(([attr, key]) => [attr, key, el.getAttribute(attr)]));
-  });
-
-  function applyLang(next) {
-    lang = next === 'en' ? 'en' : 'ru';
-    const dict = I18N.en;
-    ruText.forEach((ru, el) => {
-      const key = el.getAttribute('data-i18n');
-      el.textContent = lang === 'en' && dict[key] ? dict[key] : ru;
-    });
-    ruAttr.forEach((pairs, el) => {
-      pairs.forEach(([attr, key, ru]) => {
-        el.setAttribute(attr, lang === 'en' && dict[key] ? dict[key] : ru);
-      });
-    });
-    document.documentElement.lang = lang;
-    $('.js-lang').textContent = lang === 'en' ? 'RU' : 'EN';
-    document.title = lang === 'en'
-      ? 'WinRepair Toolkit — free repair utility for Windows 10 and 11'
-      : 'WinRepair Toolkit — бесплатная утилита для ремонта Windows 10 и 11';
-    store.set('wrt-lang', lang);
-    renderRelease();
-    setGiscusLang();
-  }
-
-  $('.js-lang').addEventListener('click', () => applyLang(lang === 'ru' ? 'en' : 'ru'));
 
   const root = document.documentElement;
 
@@ -280,7 +259,6 @@
     const frame = $('iframe.giscus-frame');
     if (frame) frame.contentWindow.postMessage({ giscus: { setConfig: msg } }, 'https://giscus.app');
   }
-  function setGiscusLang() { sendGiscus({ lang }); }
 
   function loadGiscus() {
     const box = $('.js-comments');
@@ -290,7 +268,8 @@
     Object.entries({
       'data-repo': G.repo, 'data-repo-id': G.repoId,
       'data-category': G.category || 'General', 'data-category-id': G.categoryId,
-      'data-mapping': 'pathname', 'data-strict': '0', 'data-reactions-enabled': '1',
+      // Общая ветка отзывов для английской и русской версии (та же, что была у сайта раньше)
+      'data-mapping': 'specific', 'data-term': 'winrepair-site/', 'data-strict': '0', 'data-reactions-enabled': '1',
       'data-emit-metadata': '0', 'data-input-position': 'top',
       'data-theme': giscusTheme(), 'data-lang': lang, 'data-loading': 'lazy'
     }).forEach(([k, v]) => s.setAttribute(k, v));
@@ -428,7 +407,5 @@
   })();
 
   /* ---------- Старт: язык ---------- */
-  const savedLang = store.get('wrt-lang');
-  const initial = savedLang || 'en';
-  if (initial !== 'ru') applyLang(initial); else { lang = 'ru'; renderRelease(); }
+  renderRelease();
 })();

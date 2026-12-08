@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Страница не найдена — WinRepair Toolkit</title>
+  <title>Page not found — WinRepair Toolkit</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/winrepair-site/favicon.ico" sizes="any">
+  <link rel="icon" href="/winrepair-site/img/favicon-32.png" type="image/png" sizes="32x32">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
     *{box-sizing:border-box}
@@ -17,6 +17,7 @@
     body::after{background:#0FA68A;right:-12%;bottom:-25%;opacity:.4}
     .stripe{position:fixed;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2F7BEA 0 25%,#0FA68A 25% 50%,#F2641A 50% 75%,#22B04E 75%)}
     main{max-width:560px}
+    main a+a{margin-left:10px}
     .face{font-size:6rem;line-height:1;margin:0 0 20px;font-weight:300;color:#fff}
     h1{margin:0 0 12px;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;letter-spacing:-.02em;line-height:1.2;
       background:linear-gradient(180deg,#fff 30%,#A9BFFF);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -30,9 +31,10 @@
   <div class="stripe" aria-hidden="true"></div>
   <main>
     <p class="face">:(</p>
-    <h1>Такой страницы нет</h1>
-    <p>Возможно, ссылка устарела или в адресе опечатка.<br>Page not found — the link may be outdated or mistyped.</p>
-    <a href="./">На главную / Home</a>
+    <h1>Page not found</h1>
+    <p>The link may be outdated or mistyped.<br><span lang="ru">Такой страницы нет: возможно, ссылка устарела или в адресе опечатка.</span></p>
+    <a href="/winrepair-site/">Home</a>
+    <a href="/winrepair-site/ru/" lang="ru" hreflang="ru">На главную (RU)</a>
   </main>
 </body>
 </html>
