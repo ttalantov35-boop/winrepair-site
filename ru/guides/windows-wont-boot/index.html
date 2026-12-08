@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows не загружается: как восстановить загрузку (Windows 10 и 11)</title>
+  <meta name="description" content="Windows 10 или 11 не запускается, висит «Подготовка автоматического восстановления» или чёрный экран? Пошагово: восстановление при загрузке, bootrec и bcdboot, SFC офлайн и загрузочная флешка WinRepair.">
+  <meta name="theme-color" content="#16306A">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../../img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/windows-wont-boot/">
+  <link rel="alternate" hreflang="en" href="https://ttalantov35-boop.github.io/winrepair-site/guides/windows-wont-boot/">
+  <link rel="alternate" hreflang="ru" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/windows-wont-boot/">
+  <link rel="alternate" hreflang="x-default" href="https://ttalantov35-boop.github.io/winrepair-site/guides/windows-wont-boot/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Windows не загружается: как восстановить загрузку (Windows 10 и 11)">
+  <meta property="og:description" content="Windows 10 или 11 не запускается, висит «Подготовка автоматического восстановления» или чёрный экран? Пошагово: восстановление при загрузке, bootrec и bcdboot, SFC офлайн и загрузочная флешка WinRepair.">
+  <meta property="og:url" content="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/windows-wont-boot/">
+  <meta property="og:image" content="https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/guides.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Windows не загружается: как восстановить",
+    "description": "Windows 10 или 11 не запускается, висит «Подготовка автоматического восстановления» или чёрный экран? Пошагово: восстановление при загрузке, bootrec и bcdboot, SFC офлайн и загрузочная флешка WinRepair.",
+    "inLanguage": "ru",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/windows-wont-boot/",
+    "image": "https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png",
+    "author": {
+      "@type": "Organization",
+      "name": "WinRepair Toolkit",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "WinRepair Toolkit",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Инструкции",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Windows не загружается: как восстановить"
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body class="guide-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../ru/">
+        <img src="../../../img/logo.png" width="34" height="34" alt="">
+        <span>WinRepair <b>Toolkit</b></span>
+      </a>
+      <nav class="g-nav" aria-label="Инструкции">
+        <a href="../../../ru/guides/">Инструкции</a>
+        <a href="../../../ru/#download">Скачать</a>
+      </nav>
+      <a class="icon-btn" href="../../../guides/windows-wont-boot/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container g-article">
+      <nav class="g-crumbs" aria-label="Навигация"><a href="../../../ru/">Главная</a> <span aria-hidden="true">›</span> <a href="../">Инструкции</a></nav>
+      <h1>Windows не загружается: как восстановить</h1>
+      <p class="g-meta">Windows 10 и 11 · Обновлено 2026-12-08</p>
+      <p class="g-lead">Компьютер включается, но до экрана входа Windows не доходит: бесконечная «Подготовка автоматического восстановления», чёрный экран, «Boot device not found» или перезагрузка по кругу. Разбираемся, как найти причину и починить без переустановки.</p>
+      <div class="g-body">
+<h2>Признаки</h2>
+<ul>
+<li>Каждый раз «Подготовка автоматического восстановления» или «Компьютер запущен некорректно».</li>
+<li>Чёрный экран с курсором или бесконечно крутящийся кружок.</li>
+<li>Сообщения <code>INACCESSIBLE_BOOT_DEVICE</code>, <code>0xc000000f</code>, <code>0xc0000098</code>, «Boot device not found».</li>
+<li>Компьютер сам перезагружается сразу после логотипа.</li>
+</ul>
+
+<h2>Частые причины</h2>
+<ul>
+<li>Повреждено хранилище загрузки (BCD) или раздел EFI — часто после отключения питания или неудачного обновления.</li>
+<li>Повреждены системные файлы или реестр.</li>
+<li>Неудачный драйвер, установленный прямо перед проблемой.</li>
+<li>Умирает диск — это стоит проверить раньше всего, что пишет на диск.</li>
+</ul>
+
+<h2>Как починить вручную</h2>
+<ol>
+<li><b>Откройте среду восстановления (WinRE).</b> Три раза подряд выключите компьютер кнопкой питания во время логотипа Windows — на четвёртый раз откроется «Автоматическое восстановление» → «Дополнительные параметры». Если не выходит, загрузитесь с установочной флешки Windows и выберите «Восстановление системы».</li>
+<li><b>Запустите восстановление при загрузке:</b> Поиск и устранение неисправностей → Дополнительные параметры → Восстановление при загрузке. Оно само исправляет самые частые проблемы.</li>
+<li><b>Попробуйте безопасный режим:</b> Дополнительные параметры → Параметры загрузки → Перезагрузить → 4. Если в безопасном режиме Windows стартует, причина обычно в драйвере или программе — удалите последнее установленное.</li>
+<li><b>Пересоздайте файлы загрузки</b> через Дополнительные параметры → Командная строка. Сначала узнайте букву диска с Windows (в WinRE это часто не C:):
+<pre><code>diskpart
+list volume
+exit</code></pre>
+Затем пересоздайте файлы загрузки (замените <code>C:</code> на букву вашей Windows):
+<pre><code>bcdboot C:\Windows</code></pre>
+На старых компьютерах с BIOS (MBR) также помогают <code>bootrec /fixmbr</code>, <code>bootrec /fixboot</code> и <code>bootrec /rebuildbcd</code>.</li>
+<li><b>Проверьте системные файлы офлайн:</b>
+<pre><code>sfc /scannow /offbootdir=C:\ /offwindir=C:\Windows</code></pre></li>
+<li><b>Проверьте диск:</b> <code>chkdsk C: /f</code>. Если диск умирает, сначала скопируйте данные (см. <a href="../check-disk-health-smart/">как проверить здоровье SSD/HDD</a>).</li>
+</ol>
+
+<h2>Проще: с WinRepair</h2>
+<p>На любом работающем компьютере запустите WinRepair и нажмите на главном экране <b>«Создать загрузочную флешку WinPE с WinRepair»</b>. Загрузите сломанный компьютер с этой флешки — WinRepair запустится сам и предложит выбрать установленную Windows.</p>
+<ul>
+<li>На вкладке <b>«Не загружается»</b> собраны и проверки, и ремонт: хранилище загрузки и BCD, раздел EFI, системные файлы, офлайн-реестр.</li>
+<li>Кнопка <b>«Что случилось?»</b> подскажет нужный ремонт по признакам.</li>
+<li>Любое изменение — только после вашего подтверждения, резервные копии позволяют всё откатить.</li>
+</ul>
+      </div>
+      <aside class="g-cta glass">
+        <img src="../../../img/logo.png" width="56" height="56" alt="">
+        <div>
+          <h2>Исправьте в пару кликов</h2>
+          <p>WinRepair Toolkit — бесплатно и с открытым кодом. Один маленький файл без установки, Windows 10 и 11.</p>
+          <div class="g-cta-actions">
+            <a class="btn btn-primary btn-glow" href="../../../ru/#download" data-goatcounter-click="guide-download-windows-wont-boot">Скачать WinRepair</a>
+            <a class="btn btn-glass" href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">Код на GitHub</a>
+          </div>
+        </div>
+      </aside>
+      <section class="g-related">
+        <h2>Другие инструкции</h2>
+        <ul>
+          <li><a href="../undoing-changes-loop/">Цикл «Отмена изменений» после обновления Windows</a></li>
+          <li><a href="../error-0x800f0922/">Ошибка обновления Windows 0x800f0922</a></li>
+          <li><a href="../blue-screen-bsod-driver/">Синий экран (BSOD): как найти виновный драйвер</a></li>
+          <li><a href="../internet-connected-no-access/">Интернет подключён, но не работает</a></li>
+        </ul>
+        <p><a href="../">Все инструкции →</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../../../ru/"><img src="../../../img/logo.png" width="28" height="28" alt=""><span>WinRepair <b>Toolkit</b></span></a>
+        <p>Бесплатная утилита для ремонта Windows с открытым исходным кодом.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="../../../ru/">Главная</a>
+        <a href="../../../ru/guides/">Инструкции</a>
+        <a href="../../../ru/#download">Скачать</a>
+        <a href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 WinRepair Toolkit. Windows — товарный знак Microsoft Corporation. Проект не связан с Microsoft.</p>
+    </div>
+  </footer>
+
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

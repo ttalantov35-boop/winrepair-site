@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Инструкции по ремонту Windows — WinRepair Toolkit</title>
+  <meta name="description" content="Пошаговые инструкции по частым проблемам Windows 10 и 11: не загружается, ошибки обновления, синий экран, сеть, системные файлы, пароль и здоровье диска.">
+  <meta name="theme-color" content="#16306A">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/">
+  <link rel="alternate" hreflang="en" href="https://ttalantov35-boop.github.io/winrepair-site/guides/">
+  <link rel="alternate" hreflang="ru" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/">
+  <link rel="alternate" hreflang="x-default" href="https://ttalantov35-boop.github.io/winrepair-site/guides/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Инструкции по ремонту Windows — WinRepair Toolkit">
+  <meta property="og:description" content="Пошаговые инструкции по частым проблемам Windows 10 и 11: не загружается, ошибки обновления, синий экран, сеть, системные файлы, пароль и здоровье диска.">
+  <meta property="og:url" content="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/">
+  <meta property="og:image" content="https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/guides.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Инструкции по ремонту Windows",
+  "description": "Пошаговые инструкции по частым проблемам Windows 10 и 11: не загружается, ошибки обновления, синий экран, сеть, системные файлы, пароль и здоровье диска.",
+  "inLanguage": "ru",
+  "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/",
+  "hasPart": [
+    {
+      "@type": "TechArticle",
+      "headline": "Windows не загружается: как восстановить",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/windows-wont-boot/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Цикл «Отмена изменений» после обновления Windows",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/undoing-changes-loop/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Ошибка обновления Windows 0x800f0922",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/error-0x800f0922/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Синий экран (BSOD): как найти виновный драйвер",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/blue-screen-bsod-driver/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Интернет подключён, но не работает",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/internet-connected-no-access/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "SFC и DISM: восстановление системных файлов",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/sfc-dism-repair-system-files/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Забыли пароль Windows: сброс локальной учётной записи",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/reset-local-windows-password/"
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "Проверка здоровья SSD и HDD (S.M.A.R.T.)",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/check-disk-health-smart/"
+    }
+  ]
+}
+  </script>
+</head>
+<body class="guide-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../ru/">
+        <img src="../../img/logo.png" width="34" height="34" alt="">
+        <span>WinRepair <b>Toolkit</b></span>
+      </a>
+      <nav class="g-nav" aria-label="Инструкции">
+        <a href="../../ru/guides/">Инструкции</a>
+        <a href="../../ru/#download">Скачать</a>
+      </nav>
+      <a class="icon-btn" href="../../guides/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="container g-index">
+      <nav class="g-crumbs" aria-label="Навигация"><a href="../../ru/">Главная</a> <span aria-hidden="true">›</span> Инструкции</nav>
+      <h1>Инструкции по ремонту Windows</h1>
+      <p class="g-lead">Пошаговые решения частых проблем Windows 10 и 11. В каждой инструкции — ручной способ встроенными средствами Windows и быстрый способ с WinRepair Toolkit.</p>
+      <ul class="g-cards">
+        <li><a class="g-card glass" href="windows-wont-boot/">
+          <h2>Windows не загружается: как восстановить</h2>
+          <p>Windows 10 или 11 не запускается, висит «Подготовка автоматического восстановления» или чёрный экран? Пошагово: восстановление при загрузке, bootrec и bcdboot, SFC офлайн и загрузочная флешка WinRepair.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="undoing-changes-loop/">
+          <h2>Цикл «Отмена изменений» после обновления Windows</h2>
+          <p>Windows 10/11 по кругу показывает «Не удалось завершить обновления. Отмена изменений»? Как выйти из цикла: откат незавершённых действий через DISM, удаление последнего обновления из WinRE, пауза обновлений.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="error-0x800f0922/">
+          <h2>Ошибка обновления Windows 0x800f0922</h2>
+          <p>Обновление Windows 10 или 11 не ставится с ошибкой 0x800f0922? Проверьте место на разделе EFI / «Зарезервировано системой», VPN и прокси, хранилище компонентов. Ручные шаги и исправление в один клик.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="blue-screen-bsod-driver/">
+          <h2>Синий экран (BSOD): как найти виновный драйвер</h2>
+          <p>Windows 10/11 падает в синий экран? Как прочитать код остановки, найти сбойный драйвер в минидампах и журнале событий, откатить или безопасно отключить его.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="internet-connected-no-access/">
+          <h2>Интернет подключён, но не работает</h2>
+          <p>Wi-Fi или кабель подключены, а сайты не открываются? Сброс Winsock и TCP/IP, очистка DNS, удаление подменённого прокси. Команды для Windows 10/11 и исправление в один клик.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="sfc-dism-repair-system-files/">
+          <h2>SFC и DISM: восстановление системных файлов</h2>
+          <p>Как правильно запускать SFC /scannow и DISM RestoreHealth в Windows 10/11, в каком порядке, что делать, если SFC не может исправить файлы, и как починить Windows, которая не загружается.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="reset-local-windows-password/">
+          <h2>Забыли пароль Windows: сброс локальной учётной записи</h2>
+          <p>Не можете войти в свой компьютер с Windows 10/11? Способы сбросить пароль локальной учётной записи: контрольные вопросы, другая учётная запись администратора и офлайн-сброс с флешки WinRepair.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+        <li><a class="g-card glass" href="check-disk-health-smart/">
+          <h2>Проверка здоровья SSD и HDD (S.M.A.R.T.)</h2>
+          <p>Как проверить состояние диска в Windows 10/11: статус S.M.A.R.T. в PowerShell, какие атрибуты говорят, что диск умирает, и как спасти данные с больного диска.</p>
+          <span class="g-more">Читать →</span>
+        </a></li>
+      </ul>
+      <aside class="g-cta glass">
+        <img src="../../img/logo.png" width="56" height="56" alt="">
+        <div>
+          <h2>Исправьте в пару кликов</h2>
+          <p>WinRepair Toolkit — бесплатно и с открытым кодом. Один маленький файл без установки, Windows 10 и 11.</p>
+          <div class="g-cta-actions">
+            <a class="btn btn-primary btn-glow" href="../../ru/#download" data-goatcounter-click="guide-download-index">Скачать WinRepair</a>
+            <a class="btn btn-glass" href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">Код на GitHub</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../../ru/"><img src="../../img/logo.png" width="28" height="28" alt=""><span>WinRepair <b>Toolkit</b></span></a>
+        <p>Бесплатная утилита для ремонта Windows с открытым исходным кодом.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="../../ru/">Главная</a>
+        <a href="../../ru/guides/">Инструкции</a>
+        <a href="../../ru/#download">Скачать</a>
+        <a href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 WinRepair Toolkit. Windows — товарный знак Microsoft Corporation. Проект не связан с Microsoft.</p>
+    </div>
+  </footer>
+
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

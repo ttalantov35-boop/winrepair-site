@@ -45,6 +45,95 @@
     "description": "Free, open-source utility to diagnose and repair Windows 10 and 11."
   }
   </script>
+  <!-- Разметка вопросов и ответов (FAQPage) для поисковиков — тексты из блока «Вопросы» -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "The computer won’t boot at all — how does the program help?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On any working computer press “Create a bootable WinPE USB stick with WinRepair” on the main screen — the program builds its own bootable WinPE (based on the Windows ADK or winre.wim). Boot from the stick: WinRepair starts automatically and can repair the installed Windows — registry, boot and BCD, system files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I forgot my Windows password — can the program reset it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, for a local account. WinRepair removes or unlocks the password offline, straight in the security registry (SAM) of the selected Windows — you sign in without reinstalling. A Microsoft-account password can’t be reset this way (reset it online on Microsoft’s site). The program backs up the SAM hive automatically before any change."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I manage disk partitions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The built-in partition manager can create, delete, format, shrink, split and extend partitions and assign drive letters — with a visual bar, offline in WinRE/WinPE too. It’s a tool for advanced users: partition operations are irreversible, so each one runs only after you confirm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. WinRepair Toolkit is free and open source. No paid tiers, trials or ads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there an English version of the program?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Switch the interface language with the English button in the program window — the program quickly restarts in the chosen language."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows SmartScreen shows a warning. Is that normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, it happens with new programs that don’t have an expensive code-signing certificate. Compare the SHA-256 checksum with the one on this page, then click “More info” → “Run anyway”."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it break anything?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It only uses built-in Windows tools and creates a restore point before repairs. If you don’t like the result, roll back with System Restore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does it need administrator rights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commands like SFC, DISM and network reset only work with administrator rights — that’s how Windows works."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it remove viruses?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, it’s not an antivirus. But it fixes the aftermath: hijacked proxy settings, disabled services, damaged system files. Scan with an antivirus first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I report a bug or suggest a feature?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Open an issue on GitHub or use the form at the bottom of the page. Attach the system report — it makes problems much faster to find."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -65,6 +154,7 @@
         <a href="#faq">FAQ</a>
         <a href="#comments">Reviews</a>
         <a href="#contacts">Contact</a>
+        <a href="guides/">Guides</a>
       </nav>
 
       <div class="header-actions">
@@ -100,7 +190,7 @@
         <p class="hero-lead">Diagnostics and repair for Windows 10 and 11 in one small file: system files, boot, disks, network, drivers. Works offline with Windows, and also inside the “Windows RE + WinRepair” environment.</p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary btn-glow js-dl-primary" href="#download">
+          <a class="btn btn-primary btn-glow js-dl-primary" data-goatcounter-click="download-hero" href="#download">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
             <span>Download for Windows</span>
           </a>
@@ -146,7 +236,7 @@
             <span class="new-badge tile-new">New</span>
             <div class="thumb"><svg viewBox="0 0 64 48" aria-hidden="true"><rect class="f" x="6" y="8" width="52" height="34" rx="4"/><path class="s" d="M6 16h52"/><rect class="solid" x="9" y="10" width="9" height="4" rx="1"/><path d="M21 12h7M31 12h7M41 12h7M12 24h18M12 31h26"/></svg></div>
             <h3>Tabs by problem</h3>
-            <p>Six tabs instead of a list of functions: “Won’t boot”, “Blue screen and crashes”, “Windows misbehaves”, “Disks and data”, “Access and rollback”. Each holds both the check and the repair.</p>
+            <p>Six tabs instead of a list of functions: “Start”, “Won’t boot”, “Blue screen and crashes”, “Windows misbehaves”, “Disks and data”, “Access and rollback”. Each holds both the check and the repair.</p>
           </li>
           <li class="tile glass" style="--c: var(--teal); --t: var(--teal-t)">
             <span class="new-badge tile-new">New</span>
@@ -444,15 +534,15 @@
           <p class="dl-sub"><span>A single file, no installation. Run it as administrator.</span></p>
 
           <div class="dl-buttons">
-            <a class="btn btn-primary btn-glow js-dl-x64" href="#" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-glow js-dl-x64" data-goatcounter-click="download-x64" href="#" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
               <span>Download 64-bit</span>
             </a>
-            <a class="btn btn-glass js-dl-x86" href="#" target="_blank" rel="noopener">
+            <a class="btn btn-glass js-dl-x86" data-goatcounter-click="download-x86" href="#" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
               <span>Download 32-bit</span>
             </a>
-            <a class="btn btn-glass js-dl-arm64" href="#" target="_blank" rel="noopener" hidden>
+            <a class="btn btn-glass js-dl-arm64" data-goatcounter-click="download-arm64" href="#" target="_blank" rel="noopener" hidden>
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
               <span>Download ARM64</span>
             </a>
@@ -476,7 +566,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 00-2 2v14h2V3h12zm3 4H8a2 2 0 00-2 2v14a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2zm0 16H8V7h11z"/></svg>
             </button>
           </div>
-          <p class="dl-more"><a class="js-gh-releases" href="#" target="_blank" rel="noopener">All versions on GitHub</a><span class="js-dl-count"></span></p>
+          <p class="dl-more"><a class="js-gh-releases" href="#" target="_blank" rel="noopener">All versions on GitHub</a><a class="js-vt" href="#" target="_blank" rel="noopener" hidden>Scan report on VirusTotal</a><span class="js-dl-count"></span></p>
         </div>
 
       </div>
@@ -627,6 +717,7 @@
       </div>
       <nav class="footer-nav" aria-label="Footer links">
         <a href="#features">Features</a>
+        <a href="guides/">Guides</a>
         <a href="#download">Download</a>
         <a href="#faq">FAQ</a>
         <a class="js-gh-repo" href="#" target="_blank" rel="noopener">GitHub</a>
@@ -653,5 +744,7 @@
   <script src="js/config.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

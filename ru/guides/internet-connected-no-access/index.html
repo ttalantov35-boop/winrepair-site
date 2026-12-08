@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интернет подключён, но не работает: сброс сети, DNS и прокси</title>
+  <meta name="description" content="Wi-Fi или кабель подключены, а сайты не открываются? Сброс Winsock и TCP/IP, очистка DNS, удаление подменённого прокси. Команды для Windows 10/11 и исправление в один клик.">
+  <meta name="theme-color" content="#16306A">
+  <link rel="icon" href="../../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../../img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/internet-connected-no-access/">
+  <link rel="alternate" hreflang="en" href="https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/">
+  <link rel="alternate" hreflang="ru" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/internet-connected-no-access/">
+  <link rel="alternate" hreflang="x-default" href="https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Интернет подключён, но не работает: сброс сети, DNS и прокси">
+  <meta property="og:description" content="Wi-Fi или кабель подключены, а сайты не открываются? Сброс Winsock и TCP/IP, очистка DNS, удаление подменённого прокси. Команды для Windows 10/11 и исправление в один клик.">
+  <meta property="og:url" content="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/internet-connected-no-access/">
+  <meta property="og:image" content="https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../css/style.css">
+  <link rel="stylesheet" href="../../../css/guides.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Интернет подключён, но не работает",
+    "description": "Wi-Fi или кабель подключены, а сайты не открываются? Сброс Winsock и TCP/IP, очистка DNS, удаление подменённого прокси. Команды для Windows 10/11 и исправление в один клик.",
+    "inLanguage": "ru",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/internet-connected-no-access/",
+    "image": "https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png",
+    "author": {
+      "@type": "Organization",
+      "name": "WinRepair Toolkit",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/ru/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "WinRepair Toolkit",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Главная",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/ru/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Инструкции",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/ru/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Интернет подключён, но не работает"
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body class="guide-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../../ru/">
+        <img src="../../../img/logo.png" width="34" height="34" alt="">
+        <span>WinRepair <b>Toolkit</b></span>
+      </a>
+      <nav class="g-nav" aria-label="Инструкции">
+        <a href="../../../ru/guides/">Инструкции</a>
+        <a href="../../../ru/#download">Скачать</a>
+      </nav>
+      <a class="icon-btn" href="../../../guides/internet-connected-no-access/" hreflang="en" lang="en" aria-label="Switch to English">EN</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container g-article">
+      <nav class="g-crumbs" aria-label="Навигация"><a href="../../../ru/">Главная</a> <span aria-hidden="true">›</span> <a href="../">Инструкции</a></nav>
+      <h1>Интернет подключён, но не работает</h1>
+      <p class="g-meta">Windows 10 и 11 · Обновлено 2026-12-08</p>
+      <p class="g-lead">Значок сети показывает подключение, на других устройствах всё работает, а на этом компьютере страницы не открываются или работают только некоторые программы. Обычно виноваты сбитые сетевые настройки Windows — и их можно сбросить.</p>
+      <div class="g-body">
+<h2>Быстрые проверки</h2>
+<ul>
+<li>Перезагрузите роутер и компьютер.</li>
+<li>Отключите VPN и попробуйте снова.</li>
+<li>Попробуйте другой браузер: если в нём работает, проблема в браузере, а не в Windows.</li>
+</ul>
+
+<h2>Как починить вручную</h2>
+<ol>
+<li><b>Проверьте прокси.</b> Параметры → Сеть и Интернет → Прокси-сервер. «Использовать прокси-сервер» должно быть выключено, если его не требует ваша работа. Вирусы часто включают прокси на несуществующий адрес.</li>
+<li><b>Очистите DNS и обновите адрес.</b> Командная строка от имени администратора:
+<pre><code>ipconfig /flushdns
+ipconfig /release
+ipconfig /renew</code></pre></li>
+<li><b>Сбросьте Winsock и TCP/IP:</b>
+<pre><code>netsh winsock reset
+netsh int ip reset</code></pre>
+Затем перезагрузите компьютер.</li>
+<li><b>Попробуйте публичный DNS</b> (например, 1.1.1.1 или 8.8.8.8) в свойствах IPv4 адаптера, если сайты открываются только по IP.</li>
+<li><b>Полный сброс сети:</b> Параметры → Сеть и Интернет → Дополнительные сетевые параметры → Сброс сети (Windows 11) или Состояние → Сброс сети (Windows 10). Адаптеры переустановятся — пароли Wi-Fi придётся ввести заново.</li>
+<li><b>Проверьте файл hosts</b> <code>C:\Windows\System32\drivers\etc\hosts</code>: в нём должны быть только комментарии, если вы сами ничего не добавляли.</li>
+</ol>
+
+<h2>Проще: с WinRepair</h2>
+<p>Инструмент <b>«Сеть и интернет»</b> сбрасывает сетевой стек, DNS и прокси, когда «интернет есть, но не работает». Каждый шаг виден в журнале вместе с результатом.</p>
+<ul>
+<li>После вирусов используйте <b>мастер «После заражения»</b>: он убирает подменённый прокси, политики, ассоциации файлов и отключённые службы.</li>
+<li>Перед ремонтом создайте точку восстановления — программа делает это в пару кликов.</li>
+</ul>
+      </div>
+      <aside class="g-cta glass">
+        <img src="../../../img/logo.png" width="56" height="56" alt="">
+        <div>
+          <h2>Исправьте в пару кликов</h2>
+          <p>WinRepair Toolkit — бесплатно и с открытым кодом. Один маленький файл без установки, Windows 10 и 11.</p>
+          <div class="g-cta-actions">
+            <a class="btn btn-primary btn-glow" href="../../../ru/#download" data-goatcounter-click="guide-download-internet-connected-no-access">Скачать WinRepair</a>
+            <a class="btn btn-glass" href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">Код на GitHub</a>
+          </div>
+        </div>
+      </aside>
+      <section class="g-related">
+        <h2>Другие инструкции</h2>
+        <ul>
+          <li><a href="../windows-wont-boot/">Windows не загружается: как восстановить</a></li>
+          <li><a href="../undoing-changes-loop/">Цикл «Отмена изменений» после обновления Windows</a></li>
+          <li><a href="../error-0x800f0922/">Ошибка обновления Windows 0x800f0922</a></li>
+          <li><a href="../blue-screen-bsod-driver/">Синий экран (BSOD): как найти виновный драйвер</a></li>
+        </ul>
+        <p><a href="../">Все инструкции →</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../../../ru/"><img src="../../../img/logo.png" width="28" height="28" alt=""><span>WinRepair <b>Toolkit</b></span></a>
+        <p>Бесплатная утилита для ремонта Windows с открытым исходным кодом.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="../../../ru/">Главная</a>
+        <a href="../../../ru/guides/">Инструкции</a>
+        <a href="../../../ru/#download">Скачать</a>
+        <a href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 WinRepair Toolkit. Windows — товарный знак Microsoft Corporation. Проект не связан с Microsoft.</p>
+    </div>
+  </footer>
+
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

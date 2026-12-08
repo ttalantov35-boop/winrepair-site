@@ -45,6 +45,95 @@
     "description": "Бесплатная утилита для диагностики и ремонта Windows 10 и 11 с открытым исходным кодом."
   }
   </script>
+  <!-- Разметка вопросов и ответов (FAQPage) для поисковиков — тексты из блока «Вопросы» -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Компьютер вообще не загружается — чем поможет программа?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На любом работающем компьютере нажмите «Создать загрузочную флешку WinPE с WinRepair» на главном экране — программа соберёт собственный загрузочный WinPE (на базе Windows ADK или winre.wim). Загрузитесь с флешки: WinRepair запустится автоматически и сможет чинить установленную Windows — реестр, загрузку и BCD, системные файлы."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Забыл пароль от Windows — программа поможет его сбросить?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, для локальной учётной записи. WinRepair снимает или разблокирует пароль офлайн, прямо в реестре безопасности (SAM) выбранной Windows — вход в систему без переустановки. Пароль от аккаунта Microsoft так сбросить нельзя (его сбрасывают онлайн на сайте Microsoft). Перед изменением программа автоматически сохраняет копию SAM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли работать с разделами диска?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Встроенный менеджер разделов умеет создавать, удалять, форматировать, сжимать, разделять и расширять разделы, назначать буквы — с наглядной шкалой, в том числе офлайн в WinRE/WinPE. Это инструмент для продвинутых: операции с разделами необратимы, поэтому каждая выполняется только после подтверждения."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Программа правда бесплатная?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. WinRepair Toolkit распространяется бесплатно, с открытым исходным кодом. Никаких платных версий, пробных периодов и рекламы."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Есть ли английская версия программы?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да. Язык интерфейса переключается кнопкой English в окне программы — программа быстро перезапускается на выбранном языке."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows SmartScreen предупреждает при запуске. Это нормально?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Да, так бывает с новыми программами без дорогой цифровой подписи. Сверьте контрольную сумму SHA-256 с указанной на этой странице, затем нажмите «Подробнее» → «Выполнить в любом случае»."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли что-то сломать?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Программа использует только штатные средства Windows и перед ремонтом создаёт точку восстановления. Если результат не понравится, откатитесь через «Восстановление системы»."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Зачем нужны права администратора?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Команды вроде SFC, DISM и сброса сети работают только с правами администратора — так устроена сама Windows."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Поможет ли программа против вирусов?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Нет, это не антивирус. Но она исправляет последствия: сбитые настройки прокси, отключённые службы, повреждённые системные файлы. Сначала проверьте компьютер антивирусом."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как сообщить об ошибке или предложить функцию?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Создайте issue на GitHub или напишите в форму внизу страницы. Приложите отчёт о системе — так проблему найти гораздо быстрее."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -65,6 +154,7 @@
         <a href="#faq">Вопросы</a>
         <a href="#comments">Отзывы</a>
         <a href="#contacts">Контакты</a>
+        <a href="guides/">Инструкции</a>
       </nav>
 
       <div class="header-actions">
@@ -100,7 +190,7 @@
         <p class="hero-lead">Диагностика и ремонт Windows 10 и 11 в одном маленьком файле: системные файлы, загрузка, диски, сеть, драйверы, работа оффлайн с Windows, также в среде «Windows RE + WinRepair».</p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary btn-glow js-dl-primary" href="#download">
+          <a class="btn btn-primary btn-glow js-dl-primary" data-goatcounter-click="download-hero" href="#download">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
             <span>Скачать для Windows</span>
           </a>
@@ -146,7 +236,7 @@
             <span class="new-badge tile-new">Новое</span>
             <div class="thumb"><svg viewBox="0 0 64 48" aria-hidden="true"><rect class="f" x="6" y="8" width="52" height="34" rx="4"/><path class="s" d="M6 16h52"/><rect class="solid" x="9" y="10" width="9" height="4" rx="1"/><path d="M21 12h7M31 12h7M41 12h7M12 24h18M12 31h26"/></svg></div>
             <h3>Вкладки по проблеме</h3>
-            <p>Шесть вкладок вместо списка функций: «Не загружается», «Синий экран и сбои», «Windows сбоит», «Диски и данные», «Доступ и откат». На каждой — и проверка, и ремонт.</p>
+            <p>Шесть вкладок вместо списка функций: «Старт», «Не загружается», «Синий экран и сбои», «Windows сбоит», «Диски и данные», «Доступ и откат». На каждой — и проверка, и ремонт.</p>
           </li>
           <li class="tile glass" style="--c: var(--teal); --t: var(--teal-t)">
             <span class="new-badge tile-new">Новое</span>
@@ -444,15 +534,15 @@
           <p class="dl-sub"><span>Один файл, без установки. Запустите от имени администратора.</span></p>
 
           <div class="dl-buttons">
-            <a class="btn btn-primary btn-glow js-dl-x64" href="#" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-glow js-dl-x64" data-goatcounter-click="download-x64" href="#" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
               <span>Скачать 64-бит</span>
             </a>
-            <a class="btn btn-glass js-dl-x86" href="#" target="_blank" rel="noopener">
+            <a class="btn btn-glass js-dl-x86" data-goatcounter-click="download-x86" href="#" target="_blank" rel="noopener">
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
               <span>Скачать 32-бит</span>
             </a>
-            <a class="btn btn-glass js-dl-arm64" href="#" target="_blank" rel="noopener" hidden>
+            <a class="btn btn-glass js-dl-arm64" data-goatcounter-click="download-arm64" href="#" target="_blank" rel="noopener" hidden>
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10.17l3.59-3.58L18 11l-6 6-6-6 1.41-1.41L11 13.17V3zM5 19h14v2H5z"/></svg>
               <span>Скачать ARM64</span>
             </a>
@@ -476,7 +566,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 1H4a2 2 0 00-2 2v14h2V3h12zm3 4H8a2 2 0 00-2 2v14a2 2 0 002 2h11a2 2 0 002-2V7a2 2 0 00-2-2zm0 16H8V7h11z"/></svg>
             </button>
           </div>
-          <p class="dl-more"><a class="js-gh-releases" href="#" target="_blank" rel="noopener">Все версии на GitHub</a><span class="js-dl-count"></span></p>
+          <p class="dl-more"><a class="js-gh-releases" href="#" target="_blank" rel="noopener">Все версии на GitHub</a><a class="js-vt" href="#" target="_blank" rel="noopener" hidden>Проверка на VirusTotal</a><span class="js-dl-count"></span></p>
         </div>
 
       </div>
@@ -627,6 +717,7 @@
       </div>
       <nav class="footer-nav" aria-label="Ссылки в подвале">
         <a href="#features">Возможности</a>
+        <a href="guides/">Инструкции</a>
         <a href="#download">Скачать</a>
         <a href="#faq">Вопросы</a>
         <a class="js-gh-repo" href="#" target="_blank" rel="noopener">GitHub</a>
@@ -653,5 +744,7 @@
   <script src="../js/config.js"></script>
   <script src="../js/i18n.js"></script>
   <script src="../js/main.js"></script>
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

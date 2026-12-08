@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check SSD and HDD health (S.M.A.R.T.) on Windows before the disk fails</title>
+  <meta name="description" content="How to check disk health on Windows 10/11: S.M.A.R.T. status in PowerShell, which attributes mean the disk is dying, and how to rescue data from a failing drive.">
+  <meta name="theme-color" content="#16306A">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://ttalantov35-boop.github.io/winrepair-site/guides/check-disk-health-smart/">
+  <link rel="alternate" hreflang="en" href="https://ttalantov35-boop.github.io/winrepair-site/guides/check-disk-health-smart/">
+  <link rel="alternate" hreflang="ru" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/check-disk-health-smart/">
+  <link rel="alternate" hreflang="x-default" href="https://ttalantov35-boop.github.io/winrepair-site/guides/check-disk-health-smart/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Check SSD and HDD health (S.M.A.R.T.) on Windows before the disk fails">
+  <meta property="og:description" content="How to check disk health on Windows 10/11: S.M.A.R.T. status in PowerShell, which attributes mean the disk is dying, and how to rescue data from a failing drive.">
+  <meta property="og:url" content="https://ttalantov35-boop.github.io/winrepair-site/guides/check-disk-health-smart/">
+  <meta property="og:image" content="https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/guides.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Check SSD and HDD health (S.M.A.R.T.)",
+    "description": "How to check disk health on Windows 10/11: S.M.A.R.T. status in PowerShell, which attributes mean the disk is dying, and how to rescue data from a failing drive.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "url": "https://ttalantov35-boop.github.io/winrepair-site/guides/check-disk-health-smart/",
+    "image": "https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png",
+    "author": {
+      "@type": "Organization",
+      "name": "WinRepair Toolkit",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "WinRepair Toolkit",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Check SSD and HDD health (S.M.A.R.T.)"
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body class="guide-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <img src="../../img/logo.png" width="34" height="34" alt="">
+        <span>WinRepair <b>Toolkit</b></span>
+      </a>
+      <nav class="g-nav" aria-label="Guides">
+        <a href="../../guides/">Guides</a>
+        <a href="../../#download">Download</a>
+      </nav>
+      <a class="icon-btn" href="../../ru/guides/check-disk-health-smart/" hreflang="ru" lang="ru" aria-label="Переключить на русский">RU</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container g-article">
+      <nav class="g-crumbs" aria-label="Breadcrumbs"><a href="../../">Home</a> <span aria-hidden="true">›</span> <a href="../">Guides</a></nav>
+      <h1>Check SSD and HDD health (S.M.A.R.T.)</h1>
+      <p class="g-meta">Windows 10 and 11 · Updated 2026-12-08</p>
+      <p class="g-lead">Disks rarely fail without warning. Slow file copying, freezes, clicking noises and errors during updates are often early signs. S.M.A.R.T. data tells you whether it is time to back up and replace the disk.</p>
+      <div class="g-body">
+<h2>Warning signs</h2>
+<ul>
+<li>The PC freezes for a few seconds, then continues.</li>
+<li>Files copy very slowly or fail with “cyclic redundancy check” errors.</li>
+<li>Clicking or grinding sounds (HDD).</li>
+<li>Windows often runs a disk check at start-up, or updates fail for no clear reason.</li>
+</ul>
+
+<h2>Check with built-in Windows tools</h2>
+<ol>
+<li><b>Quick status</b> in PowerShell:
+<pre><code>Get-PhysicalDisk | Select FriendlyName, MediaType, HealthStatus</code></pre>
+“Healthy” is good; “Warning” or “Unhealthy” means back up now.</li>
+<li><b>Detailed counters:</b>
+<pre><code>Get-PhysicalDisk | Get-StorageReliabilityCounter | Select DeviceId, Temperature, Wear, ReadErrorsUncorrected, PowerOnHours</code></pre>
+Not every disk reports every value.</li>
+<li><b>Windows 11:</b> Settings → System → Storage → Advanced storage settings → Disks &amp; volumes → Properties shows the estimated remaining life of NVMe SSDs.</li>
+</ol>
+
+<h2>Which S.M.A.R.T. values matter</h2>
+<ul>
+<li><b>Reallocated sectors (05)</b>, <b>Current pending sectors (C5)</b>, <b>Uncorrectable sectors (C6)</b> — anything above zero on an HDD, and especially a growing number, is a reason to back up and replace the disk.</li>
+<li><b>SSD wear / percentage used</b> — close to 100% used means the SSD is near the end of its rated life.</li>
+<li><b>Temperature</b> — HDDs above ~55 °C or SSDs that are constantly hot age faster.</li>
+</ul>
+
+<h2>If the disk is failing</h2>
+<p>Stop writing to it. Don’t run defragmentation or <code>chkdsk /r</code> on a dying disk before you copy your data — they put heavy load on it.</p>
+
+<h2>The easy way: WinRepair</h2>
+<p>The <b>Disks and S.M.A.R.T.</b> tool shows SSD and HDD health, partitions, free space and early signs of failure in a clear form.</p>
+<ul>
+<li><b>Data rescue:</b> copy files from a failing disk skipping errors and verifying them, image the whole disk, use shadow copies — nothing is written to the damaged disk.</li>
+<li><b>Deleted files and lost partitions:</b> find deleted files on NTFS, FAT and exFAT and by signatures, find vanished partitions.</li>
+</ul>
+      </div>
+      <aside class="g-cta glass">
+        <img src="../../img/logo.png" width="56" height="56" alt="">
+        <div>
+          <h2>Fix it in a few clicks</h2>
+          <p>WinRepair Toolkit is free and open source. One small file, no installation, Windows 10 and 11.</p>
+          <div class="g-cta-actions">
+            <a class="btn btn-primary btn-glow" href="../../#download" data-goatcounter-click="guide-download-check-disk-health-smart">Download WinRepair</a>
+            <a class="btn btn-glass" href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </div>
+      </aside>
+      <section class="g-related">
+        <h2>More guides</h2>
+        <ul>
+          <li><a href="../windows-wont-boot/">Windows won’t boot: how to repair it</a></li>
+          <li><a href="../undoing-changes-loop/">Stuck at “Undoing changes made to your computer”</a></li>
+          <li><a href="../error-0x800f0922/">Windows Update error 0x800f0922</a></li>
+          <li><a href="../blue-screen-bsod-driver/">Blue screen (BSOD): find the driver that causes it</a></li>
+        </ul>
+        <p><a href="../">All guides →</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../../"><img src="../../img/logo.png" width="28" height="28" alt=""><span>WinRepair <b>Toolkit</b></span></a>
+        <p>A free, open-source Windows repair utility.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="../../">Home</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../#download">Download</a>
+        <a href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 WinRepair Toolkit. Windows is a trademark of Microsoft Corporation. This project is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

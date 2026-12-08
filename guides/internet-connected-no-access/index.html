@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internet connected but not working: reset network, DNS and proxy</title>
+  <meta name="description" content="Wi-Fi or cable shows connected, but pages don’t open? Reset Winsock and TCP/IP, flush DNS, remove a hijacked proxy. Commands for Windows 10/11 and a one-click fix.">
+  <meta name="theme-color" content="#16306A">
+  <link rel="icon" href="../../favicon.ico" sizes="any">
+  <link rel="icon" href="../../img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="canonical" href="https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/">
+  <link rel="alternate" hreflang="en" href="https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/">
+  <link rel="alternate" hreflang="ru" href="https://ttalantov35-boop.github.io/winrepair-site/ru/guides/internet-connected-no-access/">
+  <link rel="alternate" hreflang="x-default" href="https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Internet connected but not working: reset network, DNS and proxy">
+  <meta property="og:description" content="Wi-Fi or cable shows connected, but pages don’t open? Reset Winsock and TCP/IP, flush DNS, remove a hijacked proxy. Commands for Windows 10/11 and a one-click fix.">
+  <meta property="og:url" content="https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/">
+  <meta property="og:image" content="https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/guides.css">
+  <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Internet is connected but doesn’t work",
+    "description": "Wi-Fi or cable shows connected, but pages don’t open? Reset Winsock and TCP/IP, flush DNS, remove a hijacked proxy. Commands for Windows 10/11 and a one-click fix.",
+    "inLanguage": "en",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "url": "https://ttalantov35-boop.github.io/winrepair-site/guides/internet-connected-no-access/",
+    "image": "https://ttalantov35-boop.github.io/winrepair-site/img/og-image.png",
+    "author": {
+      "@type": "Organization",
+      "name": "WinRepair Toolkit",
+      "url": "https://ttalantov35-boop.github.io/winrepair-site/"
+    },
+    "about": {
+      "@type": "SoftwareApplication",
+      "name": "WinRepair Toolkit",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://ttalantov35-boop.github.io/winrepair-site/guides/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Internet is connected but doesn’t work"
+      }
+    ]
+  }
+]
+  </script>
+</head>
+<body class="guide-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../">
+        <img src="../../img/logo.png" width="34" height="34" alt="">
+        <span>WinRepair <b>Toolkit</b></span>
+      </a>
+      <nav class="g-nav" aria-label="Guides">
+        <a href="../../guides/">Guides</a>
+        <a href="../../#download">Download</a>
+      </nav>
+      <a class="icon-btn" href="../../ru/guides/internet-connected-no-access/" hreflang="ru" lang="ru" aria-label="Переключить на русский">RU</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container g-article">
+      <nav class="g-crumbs" aria-label="Breadcrumbs"><a href="../../">Home</a> <span aria-hidden="true">›</span> <a href="../">Guides</a></nav>
+      <h1>Internet is connected but doesn’t work</h1>
+      <p class="g-meta">Windows 10 and 11 · Updated 2026-12-08</p>
+      <p class="g-lead">The network icon says you are connected, other devices work fine, but on this PC pages don’t open, or only some apps work. Usually the cause is broken network settings in Windows — and they can be reset.</p>
+      <div class="g-body">
+<h2>Quick checks</h2>
+<ul>
+<li>Restart the router and the PC.</li>
+<li>Turn off any VPN and try again.</li>
+<li>Try another browser: if one works, the problem is in the browser, not Windows.</li>
+</ul>
+
+<h2>Fix it manually</h2>
+<ol>
+<li><b>Check the proxy.</b> Settings → Network &amp; internet → Proxy. “Use a proxy server” should be off unless your company needs it. Malware often turns it on to a dead address.</li>
+<li><b>Flush DNS and renew the address.</b> Command Prompt as administrator:
+<pre><code>ipconfig /flushdns
+ipconfig /release
+ipconfig /renew</code></pre></li>
+<li><b>Reset Winsock and TCP/IP:</b>
+<pre><code>netsh winsock reset
+netsh int ip reset</code></pre>
+Restart the PC afterwards.</li>
+<li><b>Try a public DNS</b> (for example 1.1.1.1 or 8.8.8.8) in the adapter’s IPv4 settings if sites open only by IP.</li>
+<li><b>Full network reset:</b> Settings → Network &amp; internet → Advanced network settings → Network reset (Windows 11), or Status → Network reset (Windows 10). This reinstalls adapters — you will need to enter Wi-Fi passwords again.</li>
+<li><b>Check the hosts file</b> <code>C:\Windows\System32\drivers\etc\hosts</code>: it should contain only comments unless you added lines yourself.</li>
+</ol>
+
+<h2>The easy way: WinRepair</h2>
+<p>The <b>Network and internet</b> tool resets the network stack, DNS and proxy when the internet “is there but doesn’t work”. Each step is shown in the log with its result.</p>
+<ul>
+<li>After malware, use the <b>post-infection wizard</b>: it undoes hijacked proxy, policies, file associations and disabled services.</li>
+<li>Create a restore point before repairs — the program does it in a couple of clicks.</li>
+</ul>
+      </div>
+      <aside class="g-cta glass">
+        <img src="../../img/logo.png" width="56" height="56" alt="">
+        <div>
+          <h2>Fix it in a few clicks</h2>
+          <p>WinRepair Toolkit is free and open source. One small file, no installation, Windows 10 and 11.</p>
+          <div class="g-cta-actions">
+            <a class="btn btn-primary btn-glow" href="../../#download" data-goatcounter-click="guide-download-internet-connected-no-access">Download WinRepair</a>
+            <a class="btn btn-glass" href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">Source on GitHub</a>
+          </div>
+        </div>
+      </aside>
+      <section class="g-related">
+        <h2>More guides</h2>
+        <ul>
+          <li><a href="../windows-wont-boot/">Windows won’t boot: how to repair it</a></li>
+          <li><a href="../undoing-changes-loop/">Stuck at “Undoing changes made to your computer”</a></li>
+          <li><a href="../error-0x800f0922/">Windows Update error 0x800f0922</a></li>
+          <li><a href="../blue-screen-bsod-driver/">Blue screen (BSOD): find the driver that causes it</a></li>
+        </ul>
+        <p><a href="../">All guides →</a></p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="../../"><img src="../../img/logo.png" width="28" height="28" alt=""><span>WinRepair <b>Toolkit</b></span></a>
+        <p>A free, open-source Windows repair utility.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="../../">Home</a>
+        <a href="../../guides/">Guides</a>
+        <a href="../../#download">Download</a>
+        <a href="https://github.com/ttalantov35-boop/WinRepair" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="footer-copy">© 2026 WinRepair Toolkit. Windows is a trademark of Microsoft Corporation. This project is not affiliated with Microsoft.</p>
+    </div>
+  </footer>
+
+  <!-- Статистика посещений: GoatCounter (без cookies) -->
+  <script data-goatcounter="https://winrepair.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

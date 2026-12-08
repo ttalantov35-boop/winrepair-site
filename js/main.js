@@ -62,7 +62,7 @@
   onScroll();
   toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
-  const navLinks = $$('.main-nav a');
+  const navLinks = $$('.main-nav a[href^="#"]');
   const sectionObserver = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
@@ -219,7 +219,13 @@
       $('.js-size').textContent = fmtSize(pick.size);
       $('.js-file-meta').textContent = `${pick.name}, ${fmtSize(pick.size)}`;
       $$('.js-dl-primary').forEach(a => { a.href = pick.browser_download_url; });
-      if (pick.digest && pick.digest.startsWith('sha256:')) { shaBox.textContent = pick.digest.slice(7); shaBox.dataset.ready = '1'; shaBox.title = pick.digest.slice(7); }
+      if (pick.digest && pick.digest.startsWith('sha256:')) {
+        const sha = pick.digest.slice(7);
+        shaBox.textContent = sha; shaBox.dataset.ready = '1'; shaBox.title = sha;
+        // Ссылка на отчёт VirusTotal по контрольной сумме этого файла
+        const vt = $('.js-vt');
+        if (vt) { vt.href = 'https://www.virustotal.com/gui/file/' + sha; vt.hidden = false; }
+      }
       else if (!shaBox.dataset.ready) shaBox.textContent = t('noSha');
     }
 
